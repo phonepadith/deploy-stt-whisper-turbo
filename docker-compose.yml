@@ -1,0 +1,17 @@
+services:
+  whisper-lao:
+    build: .
+    container_name: whisper_lao_api
+    ports:
+      - "9999:8000"
+    volumes:
+      # Optional: Persist Hugging Face cache so you don't download the model every restart
+      - ./hf_cache:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
